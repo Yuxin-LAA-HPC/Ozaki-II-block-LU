@@ -78,20 +78,6 @@ The following files are saved in the current directory:
 
 The FP64 baseline appears only in the backward-error panels, and NW-local-sign appears only in the GEMM count panels. A reused auxiliary GEMM is counted once. Panel factorizations and triangular solves are excluded from the counts. Any FP64 fallback is counted separately and included in the plotted total. Inspect the `Fallbacks` and `RelativeModelFailures` columns before interpreting the results.
 
-### Settings in arXiv v1
-
-Section 5 of arXiv v1 uses the prescribed accuracy `epsilon = n*u`, with `u = 2^-53` and `epsilonQ = (epsilon-u)/(1+u)`, whereas the current package defaults to the tighter quantization tolerance `epsilonQ = nb*u`. To use the tolerance and matrix parameters of arXiv v1, run:
-
-```matlab
-u = 2^-53;
-[T,traces] = test_block_lu_ozaki2_pp(struct( ...
-    'full',true,'n',256,'nb',32, ...
-    'epsilon',256*u, ...
-    'saveFiles',true,'makePlots',true, ...
-    'plotPrefix','ozaki2_lu_v1_settings'));
-```
-
-An explicitly supplied `epsilonQ` takes precedence over `epsilon`. For the alternative convention `epsilon = nb*u`, pass `'epsilon',32*u` instead. The current implementation also adds the two baseline curves and uses MATLAB's `lu` for the panel factorizations. Consequently, the generated figures follow the experiments in the paper but are not necessarily identical to the originally published figures or data.
 
 ### Regenerate the figures without rerunning LU
 
